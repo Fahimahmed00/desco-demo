@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>DESCO</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #f5f5f5;
+        font-family: "Noto Sans", sans-serif;
+      }
+
+      /* Red line section */
+      .top-wrapper {
+        position: relative;
+        background-color: #d62828;
+        height: 4px;
+      }
+
+      .lang-btn {
+        position: relative;
+        left: 50%;
+        background-color: #d62828;
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 4px;
+        padding: 10px 10px;
+        cursor: pointer;
+      }
+
+      .lang-btn:hover {
+        background-color: #a41212;
+      }
+
+      .header-section {
+        padding: 10px 25px;
+        height: 125px;
+        background-color: #d2d6e6cb;
+        background-image: url("bgpattern.png");
+        display: flex;
+        justify-content: space-between;
+      }
+      .logo {
+        width: 18rem;
+        height: 67px;
+        margin-top: 30px;
+      }
+      .header-text {
+        color: #073e72;
+      }
+      
+
+      .navbar {
+        background-color: #c62828; 
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 15px 40px;
+      }
+      .nav-links {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 6px 10px;
+        border-radius: 4px;
+      }
+      .nav-links a.active {
+        background-color: #b71c1c;
+      }
+      .nav-links a:hover {
+        background-color: #b71c1c;
+      }
+      .dropdown {
+        position: relative;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 160px;
+        border-radius: 4px;
+        z-index: 1;
+      }
+      .dropdown-content a {
+        color: black;
+        padding: 8px 12px;
+        display: block;
+        font-size: 13px;
+      }
+      .dropdown-content a:hover {
+        background-color: #f2f2f2;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      .login-btn {
+        background-color: white;
+        color: black;
+        font-weight: bold;
+        border: none;
+        min-width: 120px;
+        padding: 10px 18px;
+        border-radius: 15px;
+        cursor: pointer;
+      }
+      .login-btn:hover {
+        background-color: #cab9b9;
+      }
+      .banner-section {
+        width: 100%;
+        height: 600px;
+        background-image: linear-gradient(
+            to right,
+            rgba(31, 77, 228, 0.863),
+            rgba(1, 5, 12, 0)
+          ),
+          url("bg.jpg");
+        background-repeat: no-repeat;
+        position: absolute;
+        background-size: cover;
+        color: white;
+      }
+
+      .banner-content {
+        max-width: 700px;
+        margin-left: 80px;
+      }
+
+      .banner-content h1 {
+        font-size: 80px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.2;
+      }
+
+      .banner-content p {
+        font-size: 24px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .apply-btn {
+        background-color: #d62828;
+        border: none;
+        color: white;
+        font-weight: bold;
+        padding: 20px 24px;
+        border-radius: 40px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .apply-btn:hover {
+        background-color: #b71c1c;
+      }
+
+      .help-text {
+        margin-top: 10px;
+        padding-left: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #f2f2f2;
+      }
+      .help-text:hover {
+        text-decoration: underline;
+      }
+      .note a {
+        color: #ffb703;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .note a:hover{
+        text-decoration: underline;
+      }
+
+      .scroll-indicator {
+        position: relative;
+        bottom: -570px;
+        left: 50%;
+        width: 30px;
+        height: 50px;
+        border: 3px solid white;
+        border-radius: 25px;
+        display: flex;
+        justify-content: center;
+        padding-top: 6px;
+        background: white;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .scroll-wheel {
+        width: 6px;
+        height: 15px;
+        background-color: gray;
+        border-radius: 3px;
+        animation: bounce 1.5s infinite;
+        transition: transform 0.3s ease;
+      }
+      .scroll-indicator:hover .scroll-wheel {
+        transform: translateX(-5%) translateY(20px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP SECTION  -->
+    <div class="top-wrapper">
+      <button class="lang-btn">বাংলায় দেখুন</button>
+    </div>
+    <!-- HEADER WITH LOGO  -->
+    <div class="header-section">
+      <h1 class="header-text">
+        ONLINE CUSTOMER SERVICE <br />
+        MANAGEMENT SYSTEM
+      </h1>
+      <img class="logo" src="image/logo.png" alt="DESCO" />
+    </div>
+    <!-- NAV BAR  -->
+    <div>
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Load Calculator</a></li>
+          <li class="dropdown">
+            <a href="#">Investors ▾</a>
+            <div class="dropdown-content">
+              <a href="#">Investor 1</a>
+              <a href="#">Investor 2</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#">Services ▾</a>
+            <div class="dropdown-content">
+              <a href="#">Service A</a>
+              <a href="#">Service B</a>
+            </div>
+          </li>
+          <li><a href="#">Service Offices</a></li>
+          <li><a href="#">Service Points/গ্রাহক সেবা কেন্দ্র</a></li>
+          <li><a href="#">Acts/Policies</a></li>
+          <li><a href="#">Unit Size Load</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Feedback</a></li>
+          <li><a href="#">Help</a></li>
+          <li><a href="#">Registration Activation</a></li>
+          <li><a href="#">Register</a></li>
+        </ul>
+        <button class="login-btn">LOGIN</button>
+      </nav>
+    </div>
+    <!-- BANNER SECTION  -->
+    <div class="banner-section">
+      <div class="banner-content">
+        <h1>
+          Let the Power be <br />
+          Yours
+        </h1>
+        <p>
+          With this portal you can apply for new connection and can follow-up
+          the progress by your own.
+        </p>
+        <button class="apply-btn">Apply for New Connection</button>
+        <a class="help-text" href="">Help</a>
+        <p class="note">
+          For institutional investors, use BIDA Web Portal<a
+            href="https://bidaquickserv.org"
+            target="_blank"
+            >(bidaquickservice.org)</a
+          >for New Connection Application.
+        </p>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-wheel"></div>
+    </div>
+  </body>
+</html>
